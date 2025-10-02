@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Management - TaskFlow Pro</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ftaskflowp8828back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-semibold text-text-primary">TaskFlow Pro</h1>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="task_dashboard.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md hover:bg-gray-50 transition-colors">Dashboard</a>
+                    <a href="add_new_task.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md hover:bg-gray-50 transition-colors">Add Task</a>
+                    <a href="progress_analytics.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md hover:bg-gray-50 transition-colors">Analytics</a>
+                    <a href="data_management.html" class="text-primary font-medium px-3 py-2 rounded-md bg-primary-50">Data</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-text-secondary hover:text-primary p-2" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="task_dashboard.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md">Dashboard</a>
+                <a href="add_new_task.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md">Add Task</a>
+                <a href="progress_analytics.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md">Analytics</a>
+                <a href="data_management.html" class="block px-3 py-2 text-primary font-medium bg-primary-50 rounded-md">Data</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h2 class="text-fluid-3xl font-bold text-text-primary mb-2">Data Management</h2>
+                    <p class="text-text-secondary">Backup, restore, and manage your task data with comprehensive tools</p>
+                </div>
+                <div class="mt-4 sm:mt-0 flex items-center space-x-3">
+                    <div class="text-sm text-text-tertiary">
+                        Last backup: <span id="last-backup-time" class="font-medium">Never</span>
+                    </div>
+                    <button onclick="performQuickBackup()" class="btn-secondary inline-flex items-center">
+                        <i class="fas fa-download mr-2"></i>
+                        Quick Backup
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Storage Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-database text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-text-secondary">Total Tasks</p>
+                        <p id="total-tasks-count" class="text-2xl font-semibold text-text-primary">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-secondary-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-hdd text-secondary"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-text-secondary">Storage Used</p>
+                        <p id="storage-used" class="text-2xl font-semibold text-text-primary">0 KB</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-accent-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-calendar text-accent"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-text-secondary">Data Age</p>
+                        <p id="data-age" class="text-2xl font-semibold text-text-primary">0 days</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-error-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-error"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-text-secondary">Backup Status</p>
+                        <p id="backup-status" class="text-sm font-semibold text-error">Not Protected</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+            <!-- Export & Backup Section -->
+            <div class="xl:col-span-2 space-y-8">
+                <!-- Export Data -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-text-primary flex items-center">
+                            <i class="fas fa-download text-primary mr-3"></i>
+                            Export Data
+                        </h3>
+                        <p class="text-sm text-text-secondary mt-1">Download your task data in various formats</p>
+                    </div>
+                    <div class="p-6">
+                        <!-- Export Options -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- Format Selection -->
+                            <div>
+                                <label class="block text-sm font-medium text-text-secondary mb-2">Export Format</label>
+                                <select id="export-format" class="input-field">
+                                    <option value="json">JSON (Complete Data)</option>
+                                    <option value="csv">CSV (Spreadsheet)</option>
+                                    <option value="pdf">PDF (Report)</option>
+                                    <option value="txt">TXT (Simple List)</option>
+                                </select>
+                            </div>
+
+                            <!-- Date Range -->
+                            <div>
+                                <label class="block text-sm font-medium text-text-secondary mb-2">Date Range</label>
+                                <select id="date-range" class="input-field">
+                                    <option value="all">All Time</option>
+                                    <option value="last-week">Last Week</option>
+                                    <option value="last-month">Last Month</option>
+                                    <option value="last-quarter">Last Quarter</option>
+                                    <option value="custom">Custom Range</option>
+                                </select>
+                            </div>
+
+                            <!-- Custom Date Range (Hidden by default) -->
+                            <div id="custom-date-range" class="hidden md:col-span-2">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-text-secondary mb-2">From Date</label>
+                                        <input type="date" id="from-date" class="input-field" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-text-secondary mb-2">To Date</label>
+                                        <input type="date" id="to-date" class="input-field" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Filter -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-text-secondary mb-2">Categories to Export</label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="category-checkbox rounded border-gray-300 text-primary focus:ring-primary" value="all" checked />
+                                    <span class="ml-2 text-sm text-text-secondary">All Categories</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="category-checkbox rounded border-gray-300 text-primary focus:ring-primary" value="work" />
+                                    <span class="ml-2 text-sm text-text-secondary">Work</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="category-checkbox rounded border-gray-300 text-primary focus:ring-primary" value="personal" />
+                                    <span class="ml-2 text-sm text-text-secondary">Personal</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="category-checkbox rounded border-gray-300 text-primary focus:ring-primary" value="health" />
+                                    <span class="ml-2 text-sm text-text-secondary">Health</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="category-checkbox rounded border-gray-300 text-primary focus:ring-primary" value="learning" />
+                                    <span class="ml-2 text-sm text-text-secondary">Learning</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Export Options -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-text-secondary mb-2">Export Options</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="include-completed" class="rounded border-gray-300 text-primary focus:ring-primary" checked />
+                                    <span class="ml-2 text-sm text-text-secondary">Include completed tasks</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="include-metadata" class="rounded border-gray-300 text-primary focus:ring-primary" checked />
+                                    <span class="ml-2 text-sm text-text-secondary">Include metadata (creation dates, etc.)</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="include-analytics" class="rounded border-gray-300 text-primary focus:ring-primary" />
+                                    <span class="ml-2 text-sm text-text-secondary">Include analytics data</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Export Actions -->
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button onclick="exportData()" class="btn-primary flex-1 sm:flex-none">
+                                <i class="fas fa-download mr-2"></i>
+                                Export Data
+                            </button>
+                            <button onclick="scheduleBackup()" class="btn-secondary flex-1 sm:flex-none">
+                                <i class="fas fa-clock mr-2"></i>
+                                Schedule Auto-Backup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Import Data -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-text-primary flex items-center">
+                            <i class="fas fa-upload text-secondary mr-3"></i>
+                            Import Data
+                        </h3>
+                        <p class="text-sm text-text-secondary mt-1">Restore tasks from previously exported files</p>
+                    </div>
+                    <div class="p-6">
+                        <!-- File Upload Area -->
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center mb-6 hover:border-primary transition-colors" id="upload-area">
+                            <div class="mx-auto h-12 w-12 text-text-tertiary mb-4">
+                                <i class="fas fa-cloud-upload-alt text-4xl"></i>
+                            </div>
+                            <div class="text-sm text-text-secondary mb-2">
+                                <label for="import-file" class="cursor-pointer">
+                                    <span class="text-primary font-medium hover:text-primary-700">Click to upload</span>
+                                    <span> or drag and drop</span>
+                                </label>
+                            </div>
+                            <p class="text-xs text-text-tertiary">JSON, CSV files up to 10MB</p>
+                            <input type="file" id="import-file" class="hidden" accept=".json,.csv" onchange="handleFileSelect(event)" />
+                        </div>
+
+                        <!-- Import Options -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-text-secondary mb-2">Import Behavior</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="radio" name="import-mode" value="merge" class="text-primary focus:ring-primary" checked />
+                                    <span class="ml-2 text-sm text-text-secondary">Merge with existing tasks</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="import-mode" value="replace" class="text-primary focus:ring-primary" />
+                                    <span class="ml-2 text-sm text-text-secondary">Replace all existing tasks</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="import-mode" value="append" class="text-primary focus:ring-primary" />
+                                    <span class="ml-2 text-sm text-text-secondary">Add as new tasks (ignore duplicates)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Conflict Resolution -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-text-secondary mb-2">Duplicate Handling</label>
+                            <select id="duplicate-handling" class="input-field">
+                                <option value="skip">Skip duplicates</option>
+                                <option value="update">Update existing tasks</option>
+                                <option value="create-new">Create new versions</option>
+                                <option value="ask">Ask for each duplicate</option>
+                            </select>
+                        </div>
+
+                        <!-- Import Actions -->
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button onclick="importData()" class="btn-secondary flex-1 sm:flex-none" disabled id="import-btn">
+                                <i class="fas fa-upload mr-2"></i>
+                                Import Data
+                            </button>
+                            <button onclick="validateImportFile()" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-md font-medium transition-colors flex-1 sm:flex-none" disabled id="validate-btn">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                Validate File
+                            </button>
+                        </div>
+
+                        <!-- Import Progress -->
+                        <div id="import-progress" class="hidden mt-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium text-text-secondary">Import Progress</span>
+                                <span id="import-percentage" class="text-sm font-semibold text-primary">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="import-progress-bar" class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bulk Operations -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-text-primary flex items-center">
+                            <i class="fas fa-tasks text-accent mr-3"></i>
+                            Bulk Operations
+                        </h3>
+                        <p class="text-sm text-text-secondary mt-1">Perform mass operations on your task data</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Mass Delete -->
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-medium text-text-primary mb-2">Mass Delete</h4>
+                                <p class="text-sm text-text-secondary mb-4">Delete tasks based on criteria</p>
+                                <div class="space-y-3 mb-4">
+                                    <select id="delete-criteria" class="input-field">
+                                        <option value>Select criteria...</option>
+                                        <option value="completed">All completed tasks</option>
+                                        <option value="older-than-30">Tasks older than 30 days</option>
+                                        <option value="category">By category</option>
+                                        <option value="priority">By priority</option>
+                                    </select>
+                                    <div id="delete-subcriteria" class="hidden">
+                                        <select id="delete-subcriteria-select" class="input-field">
+                                            <!-- Options populated by JavaScript -->
+                                        </select>
+                                    </div>
+                                </div>
+                                <button onclick="performBulkDelete()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md font-medium transition-colors w-full">
+                                    <i class="fas fa-trash mr-2"></i>
+                                    Delete Tasks
+                                </button>
+                            </div>
+
+                            <!-- Mass Update -->
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-medium text-text-primary mb-2">Mass Update</h4>
+                                <p class="text-sm text-text-secondary mb-4">Update multiple tasks at once</p>
+                                <div class="space-y-3 mb-4">
+                                    <select id="update-field" class="input-field">
+                                        <option value>Select field to update...</option>
+                                        <option value="category">Category</option>
+                                        <option value="priority">Priority</option>
+                                        <option value="status">Status</option>
+                                    </select>
+                                    <select id="update-value" class="input-field" disabled>
+                                        <!-- Options populated by JavaScript -->
+                                    </select>
+                                    <select id="update-criteria" class="input-field">
+                                        <option value="all">All tasks</option>
+                                        <option value="pending">Pending tasks only</option>
+                                        <option value="completed">Completed tasks only</option>
+                                        <option value="category">By current category</option>
+                                    </select>
+                                </div>
+                                <button onclick="performBulkUpdate()" class="btn-accent w-full">
+                                    <i class="fas fa-edit mr-2"></i>
+                                    Update Tasks
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Tools Sidebar -->
+            <div class="space-y-6">
+                <!-- Data Integrity -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-text-primary flex items-center">
+                            <i class="fas fa-shield-check text-success mr-3"></i>
+                            Data Integrity
+                        </h3>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <button onclick="scanForDuplicates()" class="w-full text-left p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="font-medium text-text-primary">Scan for Duplicates</div>
+                                    <div class="text-sm text-text-secondary">Find and remove duplicate tasks</div>
+                                </div>
+                                <i class="fas fa-search text-text-tertiary"></i>
+                            </div>
+                        </button>
+
+                        <button onclick="validateData()" class="w-full text-left p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="font-medium text-text-primary">Validate Data</div>
+                                    <div class="text-sm text-text-secondary">Check for data corruption</div>
+                                </div>
+                                <i class="fas fa-check-double text-text-tertiary"></i>
+                            </div>
+                        </button>
+
+                        <button onclick="cleanupOrphaned()" class="w-full text-left p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="font-medium text-text-primary">Cleanup Orphaned</div>
+                                    <div class="text-sm text-text-secondary">Remove unused categories</div>
+                                </div>
+                                <i class="fas fa-broom text-text-tertiary"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Storage Management -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-text-primary flex items-center">
+                            <i class="fas fa-hdd text-primary mr-3"></i>
+                            Storage Management
+                        </h3>
+                    </div>
+                    <div class="p-6">
+                        <!-- Storage Usage -->
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium text-text-secondary">Local Storage</span>
+                                <span id="storage-percentage" class="text-sm font-semibold text-primary">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="storage-progress" class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-text-tertiary mt-1">
+                                <span id="storage-used-detail">0 KB used</span>
+                                <span>5 MB limit</span>
+                            </div>
+                        </div>
+
+                        <!-- Storage Actions -->
+                        <div class="space-y-3">
+                            <button onclick="clearCache()" class="w-full btn-secondary">
+                                <i class="fas fa-trash-alt mr-2"></i>
+                                Clear Cache
+                            </button>
+                            <button onclick="optimizeStorage()" class="w-full bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-md font-medium transition-colors">
+                                <i class="fas fa-compress-alt mr-2"></i>
+                                Optimize Storage
+                            </button>
+                            <button onclick="resetAllData()" class="w-full bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md font-medium transition-colors">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>
+                                Reset All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security & Privacy -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-text-primary flex items-center">
+                            <i class="fas fa-lock text-error mr-3"></i>
+                            Security & Privacy
+                        </h3>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="font-medium text-text-primary">Data Encryption</div>
+                                <div class="text-sm text-text-secondary">Encrypt sensitive task data</div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="encryption-toggle" class="sr-only peer" />
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="font-medium text-text-primary">Auto-Delete Old Tasks</div>
+                                <div class="text-sm text-text-secondary">Remove tasks after 90 days</div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="auto-delete-toggle" class="sr-only peer" />
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <button onclick="exportPrivacyReport()" class="w-full text-left p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="font-medium text-text-primary">Privacy Report</div>
+                                    <div class="text-sm text-text-secondary">Download data usage report</div>
+                                </div>
+                                <i class="fas fa-file-download text-text-tertiary"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-text-primary flex items-center">
+                            <i class="fas fa-history text-accent mr-3"></i>
+                            Recent Activity
+                        </h3>
+                    </div>
+                    <div class="p-6">
+                        <div id="data-activity" class="space-y-3">
+                            <!-- Activity items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 id="modal-title" class="text-lg font-semibold text-text-primary">Confirm Action</h3>
+                    <button onclick="closeModal()" class="text-text-tertiary hover:text-text-secondary">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="modal-content" class="mb-6">
+                    <!-- Modal content will be populated by JavaScript -->
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button onclick="closeModal()" class="px-4 py-2 text-text-secondary border border-gray-200 rounded-md hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button id="confirm-action" onclick="confirmAction()" class="btn-primary">
+                        Confirm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed top-4 right-4 z-50 max-w-sm w-full">
+        <div class="bg-white rounded-lg shadow-lg border border-gray-200 p-4">
+            <div class="flex items-center">
+                <div id="toast-icon" class="flex-shrink-0 mr-3">
+                    <!-- Icon will be populated by JavaScript -->
+                </div>
+                <div class="flex-1">
+                    <p id="toast-message" class="text-sm font-medium text-text-primary"></p>
+                </div>
+                <button onclick="hideToast()" class="ml-3 text-text-tertiary hover:text-text-secondary">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample task data (in real app, this would come from localStorage)
+        let tasks = [
+            {
+                id: 1,
+                title: "Complete project proposal",
+                description: "Finalize the Q4 project proposal for client presentation",
+                priority: "high",
+                category: "work",
+                dueDate: "2025-10-05",
+                createdDate: "2025-10-01",
+                completed: false,
+                completedDate: null
+            },
+            {
+                id: 2,
+                title: "Morning workout routine",
+                description: "30-minute cardio and strength training session",
+                priority: "medium",
+                category: "health",
+                dueDate: "2025-10-03",
+                createdDate: "2025-09-30",
+                completed: true,
+                completedDate: "2025-10-02"
+            },
+            {
+                id: 3,
+                title: "Learn React hooks",
+                description: "Complete the advanced React hooks tutorial series",
+                priority: "medium",
+                category: "learning",
+                dueDate: "2025-10-10",
+                createdDate: "2025-09-28",
+                completed: false,
+                completedDate: null
+            }
+        ];
+
+        let pendingAction = null;
+        let selectedFile = null;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStorageStats();
+            updateDataActivity();
+            setupEventListeners();
+            loadSettings();
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Date range change handler
+            document.getElementById('date-range').addEventListener('change', function() {
+                const customRange = document.getElementById('custom-date-range');
+                if (this.value === 'custom') {
+                    customRange.classList.remove('hidden');
+                } else {
+                    customRange.classList.add('hidden');
+                }
+            });
+
+            // Category checkbox handler
+            document.querySelectorAll('.category-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    if (this.value === 'all') {
+                        const others = document.querySelectorAll('.category-checkbox:not([value="all"])');
+                        others.forEach(cb => cb.checked = this.checked);
+                    } else {
+                        const allCheckbox = document.querySelector('.category-checkbox[value="all"]');
+                        const otherCheckboxes = document.querySelectorAll('.category-checkbox:not([value="all"])');
+                        const checkedOthers = Array.from(otherCheckboxes).filter(cb => cb.checked);
+                        allCheckbox.checked = checkedOthers.length === otherCheckboxes.length;
+                    }
+                });
+            });
+
+            // Delete criteria change handler
+            document.getElementById('delete-criteria').addEventListener('change', function() {
+                const subcriteria = document.getElementById('delete-subcriteria');
+                const subcriteriaSelect = document.getElementById('delete-subcriteria-select');
+                
+                if (this.value === 'category') {
+                    subcriteria.classList.remove('hidden');
+                    subcriteriaSelect.innerHTML = `
+                        <option value="work">Work</option>
+                        <option value="personal">Personal</option>
+                        <option value="health">Health</option>
+                        <option value="learning">Learning</option>
+                    `;
+                } else if (this.value === 'priority') {
+                    subcriteria.classList.remove('hidden');
+                    subcriteriaSelect.innerHTML = `
+                        <option value="high">High Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="low">Low Priority</option>
+                    `;
+                } else {
+                    subcriteria.classList.add('hidden');
+                }
+            });
+
+            // Update field change handler
+            document.getElementById('update-field').addEventListener('change', function() {
+                const updateValue = document.getElementById('update-value');
+                updateValue.disabled = false;
+                
+                if (this.value === 'category') {
+                    updateValue.innerHTML = `
+                        <option value="work">Work</option>
+                        <option value="personal">Personal</option>
+                        <option value="health">Health</option>
+                        <option value="learning">Learning</option>
+                    `;
+                } else if (this.value === 'priority') {
+                    updateValue.innerHTML = `
+                        <option value="high">High Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="low">Low Priority</option>
+                    `;
+                } else if (this.value === 'status') {
+                    updateValue.innerHTML = `
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                    `;
+                } else {
+                    updateValue.disabled = true;
+                    updateValue.innerHTML = '<option value="">Select field first</option>';
+                }
+            });
+
+            // Drag and drop handlers
+            const uploadArea = document.getElementById('upload-area');
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('border-primary', 'bg-primary-50');
+            });
+
+            uploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.classList.remove('border-primary', 'bg-primary-50');
+            });
+
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('border-primary', 'bg-primary-50');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileSelect({ target: { files: files } });
+                }
+            });
+        }
+
+        // Update storage statistics
+        function updateStorageStats() {
+            const totalTasks = tasks.length;
+            const dataSize = JSON.stringify(tasks).length;
+            const storageUsed = Math.round(dataSize / 1024 * 100) / 100; // KB
+            const storageLimit = 5 * 1024; // 5MB in KB
+            const storagePercentage = Math.round((storageUsed / storageLimit) * 100);
+            
+            // Calculate data age
+            const oldestTask = tasks.reduce((oldest, task) => {
+                const taskDate = new Date(task.createdDate);
+                const oldestDate = new Date(oldest.createdDate);
+                return taskDate < oldestDate ? task : oldest;
+            }, tasks[0] || { createdDate: new Date().toISOString() });
+            
+            const dataAge = Math.floor((new Date() - new Date(oldestTask.createdDate)) / (1000 * 60 * 60 * 24));
+
+            // Update UI
+            document.getElementById('total-tasks-count').textContent = totalTasks;
+            document.getElementById('storage-used').textContent = `${storageUsed} KB`;
+            document.getElementById('data-age').textContent = `${dataAge} days`;
+            document.getElementById('storage-percentage').textContent = `${storagePercentage}%`;
+            document.getElementById('storage-progress').style.width = `${Math.min(storagePercentage, 100)}%`;
+            document.getElementById('storage-used-detail').textContent = `${storageUsed} KB used`;
+
+            // Update backup status
+            const lastBackup = localStorage.getItem('lastBackupTime');
+            const backupStatus = document.getElementById('backup-status');
+            const lastBackupTime = document.getElementById('last-backup-time');
+            
+            if (lastBackup) {
+                const backupDate = new Date(lastBackup);
+                const daysSinceBackup = Math.floor((new Date() - backupDate) / (1000 * 60 * 60 * 24));
+                
+                if (daysSinceBackup === 0) {
+                    backupStatus.textContent = 'Protected';
+                    backupStatus.className = 'text-sm font-semibold text-success';
+                    lastBackupTime.textContent = 'Today';
+                } else if (daysSinceBackup <= 7) {
+                    backupStatus.textContent = 'Recent';
+                    backupStatus.className = 'text-sm font-semibold text-accent';
+                    lastBackupTime.textContent = `${daysSinceBackup} days ago`;
+                } else {
+                    backupStatus.textContent = 'Outdated';
+                    backupStatus.className = 'text-sm font-semibold text-error';
+                    lastBackupTime.textContent = `${daysSinceBackup} days ago`;
+                }
+            }
+        }
+
+        // Update data activity
+        function updateDataActivity() {
+            const activity = [
+                { action: 'Data export', time: '2 hours ago', icon: 'fas fa-download', color: 'text-primary' },
+                { action: 'Task imported', time: '1 day ago', icon: 'fas fa-upload', color: 'text-secondary' },
+                { action: 'Cache cleared', time: '3 days ago', icon: 'fas fa-trash-alt', color: 'text-accent' }
+            ];
+
+            const activityContainer = document.getElementById('data-activity');
+            activityContainer.innerHTML = activity.map(item => `
+                <div class="flex items-center space-x-3">
+                    <div class="flex-shrink-0">
+                        <i class="${item.icon} ${item.color}"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm text-text-primary">${item.action}</p>
+                        <p class="text-xs text-text-tertiary">${item.time}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load settings
+        function loadSettings() {
+            const encryptionEnabled = localStorage.getItem('encryptionEnabled') === 'true';
+            const autoDeleteEnabled = localStorage.getItem('autoDeleteEnabled') === 'true';
+            
+            document.getElementById('encryption-toggle').checked = encryptionEnabled;
+            document.getElementById('auto-delete-toggle').checked = autoDeleteEnabled;
+        }
+
+        // Export data
+        function exportData() {
+            const format = document.getElementById('export-format').value;
+            const dateRange = document.getElementById('date-range').value;
+            const includeCompleted = document.getElementById('include-completed').checked;
+            const includeMetadata = document.getElementById('include-metadata').checked;
+            const includeAnalytics = document.getElementById('include-analytics').checked;
+
+            // Filter tasks based on criteria
+            let filteredTasks = [...tasks];
+
+            // Apply date filter
+            if (dateRange !== 'all') {
+                const now = new Date();
+                let startDate;
+                
+                switch (dateRange) {
+                    case 'last-week':
+                        startDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                        break;
+                    case 'last-month':
+                        startDate = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+                        break;
+                    case 'last-quarter':
+                        startDate = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
+                        break;
+                    case 'custom':
+                        const fromDate = document.getElementById('from-date').value;
+                        const toDate = document.getElementById('to-date').value;
+                        if (fromDate && toDate) {
+                            filteredTasks = filteredTasks.filter(task => {
+                                const taskDate = new Date(task.createdDate);
+                                return taskDate >= new Date(fromDate) && taskDate <= new Date(toDate);
+                            });
+                        }
+                        break;
+                }
+                
+                if (startDate) {
+                    filteredTasks = filteredTasks.filter(task => new Date(task.createdDate) >= startDate);
+                }
+            }
+
+            // Apply completion filter
+            if (!includeCompleted) {
+                filteredTasks = filteredTasks.filter(task => !task.completed);
+            }
+
+            // Apply category filter
+            const selectedCategories = Array.from(document.querySelectorAll('.category-checkbox:checked'))
+                .map(cb => cb.value)
+                .filter(value => value !== 'all');
+            
+            if (selectedCategories.length > 0 && !selectedCategories.includes('all')) {
+                filteredTasks = filteredTasks.filter(task => selectedCategories.includes(task.category));
+            }
+
+            // Generate export data
+            let exportData;
+            let filename;
+            let mimeType;
+
+            switch (format) {
+                case 'json':
+                    exportData = JSON.stringify(filteredTasks, null, 2);
+                    filename = `taskflow-backup-${new Date().toISOString().split('T')[0]}.json`;
+                    mimeType = 'application/json';
+                    break;
+                case 'csv':
+                    exportData = generateCSV(filteredTasks);
+                    filename = `taskflow-tasks-${new Date().toISOString().split('T')[0]}.csv`;
+                    mimeType = 'text/csv';
+                    break;
+                case 'pdf':
+                    showToast('PDF export is not available in this demo', 'warning');
+                    return;
+                case 'txt':
+                    exportData = generateTXT(filteredTasks);
+                    filename = `taskflow-tasks-${new Date().toISOString().split('T')[0]}.txt`;
+                    mimeType = 'text/plain';
+                    break;
+            }
+
+            // Download file
+            downloadFile(exportData, filename, mimeType);
+            
+            // Update last backup time
+            localStorage.setItem('lastBackupTime', new Date().toISOString());
+            updateStorageStats();
+            
+            showToast(`Successfully exported ${filteredTasks.length} tasks`, 'success');
+        }
+
+        // Generate CSV format
+        function generateCSV(tasks) {
+            const headers = ['ID', 'Title', 'Description', 'Priority', 'Category', 'Due Date', 'Created Date', 'Completed', 'Completed Date'];
+            const rows = tasks.map(task => [
+                task.id,
+                `"${task.title.replace(/"/g, '""')}"`,
+                `"${task.description.replace(/"/g, '""')}"`,
+                task.priority,
+                task.category,
+                task.dueDate,
+                task.createdDate,
+                task.completed,
+                task.completedDate || ''
+            ]);
+            
+            return [headers, ...rows].map(row => row.join(',')).join('\n');
+        }
+
+        // Generate TXT format
+        function generateTXT(tasks) {
+            return tasks.map(task => {
+                return `${task.completed ? '✓' : '○'} ${task.title}
+  Description: ${task.description}
+  Priority: ${task.priority.toUpperCase()}
+  Category: ${task.category}
+  Due: ${task.dueDate}
+  Created: ${task.createdDate}
+  ${task.completed ? `Completed: ${task.completedDate}` : ''}
+`;
+            }).join('\n---\n\n');
+        }
+
+        // Download file
+        function downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Handle file selection
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            selectedFile = file;
+            
+            // Update UI
+            const uploadArea = document.getElementById('upload-area');
+            uploadArea.innerHTML = `
+                <div class="mx-auto h-12 w-12 text-primary mb-4">
+                    <i class="fas fa-file-alt text-4xl"></i>
+                </div>
+                <div class="text-sm text-text-primary mb-2">
+                    <span class="font-medium">${file.name}</span>
+                </div>
+                <p class="text-xs text-text-tertiary">${Math.round(file.size / 1024)} KB</p>
+            `;
+
+            // Enable buttons
+            document.getElementById('import-btn').disabled = false;
+            document.getElementById('validate-btn').disabled = false;
+        }
+
+        // Validate import file
+        function validateImportFile() {
+            if (!selectedFile) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data)) {
+                        showToast(`File is valid. Found ${data.length} tasks.`, 'success');
+                    } else {
+                        showToast('Invalid file format. Expected array of tasks.', 'error');
+                    }
+                } catch (error) {
+                    showToast('Invalid JSON file format.', 'error');
+                }
+            };
+            reader.readAsText(selectedFile);
+        }
+
+        // Import data
+        function importData() {
+            if (!selectedFile) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedTasks = JSON.parse(e.target.result);
+                    const importMode = document.querySelector('input[name="import-mode"]:checked').value;
+                    const duplicateHandling = document.getElementById('duplicate-handling').value;
+
+                    // Show progress
+                    document.getElementById('import-progress').classList.remove('hidden');
+                    
+                    // Simulate import progress
+                    let progress = 0;
+                    const progressInterval = setInterval(() => {
+                        progress += 10;
+                        document.getElementById('import-percentage').textContent = `${progress}%`;
+                        document.getElementById('import-progress-bar').style.width = `${progress}%`;
+                        
+                        if (progress >= 100) {
+                            clearInterval(progressInterval);
+                            
+                            // Process import
+                            processImport(importedTasks, importMode, duplicateHandling);
+                            
+                            // Hide progress after delay
+                            setTimeout(() => {
+                                document.getElementById('import-progress').classList.add('hidden');
+                                document.getElementById('import-percentage').textContent = '0%';
+                                document.getElementById('import-progress-bar').style.width = '0%';
+                            }, 1000);
+                        }
+                    }, 200);
+
+                } catch (error) {
+                    showToast('Error importing file. Please check the format.', 'error');
+                }
+            };
+            reader.readAsText(selectedFile);
+        }
+
+        // Process import
+        function processImport(importedTasks, mode, duplicateHandling) {
+            let importedCount = 0;
+            let skippedCount = 0;
+
+            switch (mode) {
+                case 'replace':
+                    tasks = [...importedTasks];
+                    importedCount = importedTasks.length;
+                    break;
+                case 'merge':
+                case 'append':
+                    importedTasks.forEach(importedTask => {
+                        const existingTask = tasks.find(t => t.title === importedTask.title);
+                        
+                        if (existingTask) {
+                            switch (duplicateHandling) {
+                                case 'skip':
+                                    skippedCount++;
+                                    break;
+                                case 'update':
+                                    Object.assign(existingTask, importedTask);
+                                    importedCount++;
+                                    break;
+                                case 'create-new':
+                                    importedTask.id = Math.max(...tasks.map(t => t.id)) + 1;
+                                    tasks.push(importedTask);
+                                    importedCount++;
+                                    break;
+                            }
+                        } else {
+                            importedTask.id = Math.max(...tasks.map(t => t.id)) + 1;
+                            tasks.push(importedTask);
+                            importedCount++;
+                        }
+                    });
+                    break;
+            }
+
+            updateStorageStats();
+            showToast(`Import completed. ${importedCount} tasks imported, ${skippedCount} skipped.`, 'success');
+        }
+
+        // Perform quick backup
+        function performQuickBackup() {
+            const exportData = JSON.stringify(tasks, null, 2);
+            const filename = `taskflow-quick-backup-${new Date().toISOString().split('T')[0]}.json`;
+            downloadFile(exportData, filename, 'application/json');
+            
+            localStorage.setItem('lastBackupTime', new Date().toISOString());
+            updateStorageStats();
+            showToast('Quick backup completed successfully', 'success');
+        }
+
+        // Schedule backup
+        function scheduleBackup() {
+            showModal('Schedule Auto-Backup', `
+                <p class="text-text-secondary mb-4">Configure automatic backup schedule for your task data.</p>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Backup Frequency</label>
+                        <select id="backup-frequency" class="input-field">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Backup Format</label>
+                        <select id="backup-format" class="input-field">
+                            <option value="json">JSON</option>
+                            <option value="csv">CSV</option>
+                        </select>
+                    </div>
+                </div>
+            `, () => {
+                const frequency = document.getElementById('backup-frequency').value;
+                const format = document.getElementById('backup-format').value;
+                localStorage.setItem('autoBackupFrequency', frequency);
+                localStorage.setItem('autoBackupFormat', format);
+                showToast(`Auto-backup scheduled ${frequency} in ${format.toUpperCase()} format`, 'success');
+            });
+        }
+
+        // Bulk operations
+        function performBulkDelete() {
+            const criteria = document.getElementById('delete-criteria').value;
+            if (!criteria) {
+                showToast('Please select deletion criteria', 'warning');
+                return;
+            }
+
+            let tasksToDelete = [];
+            
+            switch (criteria) {
+                case 'completed':
+                    tasksToDelete = tasks.filter(t => t.completed);
+                    break;
+                case 'older-than-30':
+                    const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+                    tasksToDelete = tasks.filter(t => new Date(t.createdDate) < thirtyDaysAgo);
+                    break;
+                case 'category':
+                case 'priority':
+                    const subcriteriaValue = document.getElementById('delete-subcriteria-select').value;
+                    tasksToDelete = tasks.filter(t => t[criteria] === subcriteriaValue);
+                    break;
+            }
+
+            if (tasksToDelete.length === 0) {
+                showToast('No tasks match the deletion criteria', 'info');
+                return;
+            }
+
+            showModal('Confirm Bulk Delete', `
+                <p class="text-text-secondary mb-4">Are you sure you want to delete <strong>${tasksToDelete.length}</strong> tasks? This action cannot be undone.</p>
+                <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+                    <p class="text-sm text-red-800">This will permanently remove the selected tasks from your data.</p>
+                </div>
+            `, () => {
+                tasks = tasks.filter(task => !tasksToDelete.includes(task));
+                updateStorageStats();
+                showToast(`Successfully deleted ${tasksToDelete.length} tasks`, 'success');
+            });
+        }
+
+        function performBulkUpdate() {
+            const field = document.getElementById('update-field').value;
+            const value = document.getElementById('update-value').value;
+            const criteria = document.getElementById('update-criteria').value;
+
+            if (!field || !value) {
+                showToast('Please select field and value to update', 'warning');
+                return;
+            }
+
+            let tasksToUpdate = [];
+            
+            switch (criteria) {
+                case 'all':
+                    tasksToUpdate = [...tasks];
+                    break;
+                case 'pending':
+                    tasksToUpdate = tasks.filter(t => !t.completed);
+                    break;
+                case 'completed':
+                    tasksToUpdate = tasks.filter(t => t.completed);
+                    break;
+                case 'category':
+                    // This would need additional UI for category selection
+                    tasksToUpdate = tasks.filter(t => t.category === 'work'); // Example
+                    break;
+            }
+
+            showModal('Confirm Bulk Update', `
+                <p class="text-text-secondary mb-4">Update <strong>${field}</strong> to <strong>${value}</strong> for <strong>${tasksToUpdate.length}</strong> tasks?</p>
+            `, () => {
+                tasksToUpdate.forEach(task => {
+                    if (field === 'status') {
+                        task.completed = value === 'completed';
+                        if (task.completed && !task.completedDate) {
+                            task.completedDate = new Date().toISOString().split('T')[0];
+                        } else if (!task.completed) {
+                            task.completedDate = null;
+                        }
+                    } else {
+                        task[field] = value;
+                    }
+                });
+                updateStorageStats();
+                showToast(`Successfully updated ${tasksToUpdate.length} tasks`, 'success');
+            });
+        }
+
+        // Data integrity functions
+        function scanForDuplicates() {
+            const duplicates = [];
+            const seen = new Set();
+
+            tasks.forEach(task => {
+                const key = `${task.title}-${task.description}`;
+                if (seen.has(key)) {
+                    duplicates.push(task);
+                } else {
+                    seen.add(key);
+                }
+            });
+
+            if (duplicates.length === 0) {
+                showToast('No duplicate tasks found', 'success');
+            } else {
+                showModal('Duplicate Tasks Found', `
+                    <p class="text-text-secondary mb-4">Found <strong>${duplicates.length}</strong> duplicate tasks.</p>
+                    <div class="max-h-40 overflow-y-auto space-y-2">
+                        ${duplicates.map(task => `
+                            <div class="bg-gray-50 p-2 rounded text-sm">
+                                <div class="font-medium">${task.title}</div>
+                                <div class="text-text-tertiary">${task.description}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `, () => {
+                    // Remove duplicates
+                    duplicates.forEach(duplicate => {
+                        const index = tasks.findIndex(t => t.id === duplicate.id);
+                        if (index > -1) tasks.splice(index, 1);
+                    });
+                    updateStorageStats();
+                    showToast(`Removed ${duplicates.length} duplicate tasks`, 'success');
+                });
+            }
+        }
+
+        function validateData() {
+            const issues = [];
+            
+            tasks.forEach(task => {
+                if (!task.title || task.title.trim() === '') {
+                    issues.push(`Task ${task.id}: Missing title`);
+                }
+                if (!task.createdDate) {
+                    issues.push(`Task ${task.id}: Missing creation date`);
+                }
+                if (task.completed && !task.completedDate) {
+                    issues.push(`Task ${task.id}: Completed but no completion date`);
+                }
+            });
+
+            if (issues.length === 0) {
+                showToast('Data validation passed. No issues found.', 'success');
+            } else {
+                showModal('Data Validation Issues', `
+                    <p class="text-text-secondary mb-4">Found <strong>${issues.length}</strong> data issues:</p>
+                    <div class="max-h-40 overflow-y-auto space-y-1">
+                        ${issues.map(issue => `<div class="text-sm text-red-600">• ${issue}</div>`).join('')}
+                    </div>
+                `, () => {
+                    // Auto-fix issues
+                    tasks.forEach(task => {
+                        if (!task.title || task.title.trim() === '') {
+                            task.title = 'Untitled Task';
+                        }
+                        if (!task.createdDate) {
+                            task.createdDate = new Date().toISOString().split('T')[0];
+                        }
+                        if (task.completed && !task.completedDate) {
+                            task.completedDate = new Date().toISOString().split('T')[0];
+                        }
+                    });
+                    showToast('Data issues have been automatically fixed', 'success');
+                });
+            }
+        }
+
+        function cleanupOrphaned() {
+            // In a real app, this would clean up unused categories, tags, etc.
+            showToast('Orphaned data cleanup completed', 'success');
+        }
+
+        // Storage management functions
+        function clearCache() {
+            showModal('Clear Cache', `
+                <p class="text-text-secondary mb-4">This will clear temporary data and may improve performance. Your tasks will not be affected.</p>
+            `, () => {
+                // Clear cache (in real app, this would clear actual cache data)
+                showToast('Cache cleared successfully', 'success');
+            });
+        }
+
+        function optimizeStorage() {
+            showModal('Optimize Storage', `
+                <p class="text-text-secondary mb-4">This will compress and optimize your task data to reduce storage usage.</p>
+            `, () => {
+                // Simulate optimization
+                setTimeout(() => {
+                    updateStorageStats();
+                    showToast('Storage optimization completed', 'success');
+                }, 1000);
+            });
+        }
+
+        function resetAllData() {
+            showModal('Reset All Data', `
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                        <span class="font-medium text-red-800">Warning: This action cannot be undone!</span>
+                    </div>
+                </div>
+                <p class="text-text-secondary">This will permanently delete all your tasks, settings, and data. Make sure you have a backup before proceeding.</p>
+            `, () => {
+                tasks = [];
+                localStorage.clear();
+                updateStorageStats();
+                showToast('All data has been reset', 'success');
+            });
+        }
+
+        // Privacy functions
+        function exportPrivacyReport() {
+            const report = {
+                totalTasks: tasks.length,
+                dataSize: JSON.stringify(tasks).length,
+                categories: [...new Set(tasks.map(t => t.category))],
+                dateRange: {
+                    oldest: tasks.reduce((oldest, task) => {
+                        return new Date(task.createdDate) < new Date(oldest.createdDate) ? task : oldest;
+                    }, tasks[0] || { createdDate: new Date().toISOString() }).createdDate,
+                    newest: tasks.reduce((newest, task) => {
+                        return new Date(task.createdDate) > new Date(newest.createdDate) ? task : newest;
+                    }, tasks[0] || { createdDate: new Date().toISOString() }).createdDate
+                },
+                generatedAt: new Date().toISOString()
+            };
+
+            const reportContent = `TaskFlow Pro - Privacy Report
+Generated: ${new Date().toLocaleDateString()}
+
+Data Summary:
+- Total Tasks: ${report.totalTasks}
+- Data Size: ${Math.round(report.dataSize / 1024)} KB
+- Categories Used: ${report.categories.join(', ')}
+- Date Range: ${report.dateRange.oldest} to ${report.dateRange.newest}
+
+This report contains a summary of your personal data stored in TaskFlow Pro.
+No sensitive task content is included in this report.
+`;
+
+            downloadFile(reportContent, `taskflow-privacy-report-${new Date().toISOString().split('T')[0]}.txt`, 'text/plain');
+            showToast('Privacy report downloaded', 'success');
+        }
+
+        // Modal functions
+        function showModal(title, content, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-content').innerHTML = content;
+            document.getElementById('confirmation-modal').classList.remove('hidden');
+            
+            pendingAction = onConfirm;
+        }
+
+        function closeModal() {
+            document.getElementById('confirmation-modal').classList.add('hidden');
+            pendingAction = null;
+        }
+
+        function confirmAction() {
+            if (pendingAction) {
+                pendingAction();
+                pendingAction = null;
+            }
+            closeModal();
+        }
+
+        // Toast notification functions
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const messageEl = document.getElementById('toast-message');
+
+            // Set icon based on type
+            const icons = {
+                success: '<i class="fas fa-check-circle text-green-500"></i>',
+                error: '<i class="fas fa-exclamation-circle text-red-500"></i>',
+                warning: '<i class="fas fa-exclamation-triangle text-amber-500"></i>',
+                info: '<i class="fas fa-info-circle text-blue-500"></i>'
+            };
+
+            icon.innerHTML = icons[type] || icons.info;
+            messageEl.textContent = message;
+
+            toast.classList.remove('hidden');
+
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                hideToast();
+            }, 5000);
+        }
+
+        function hideToast() {
+            document.getElementById('toast').classList.add('hidden');
+        }
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

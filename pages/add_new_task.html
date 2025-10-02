@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add New Task - TaskFlow Pro</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ftaskflowp8828back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-semibold text-text-primary">TaskFlow Pro</h1>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="task_dashboard.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md hover:bg-gray-50 transition-colors">Dashboard</a>
+                    <a href="add_new_task.html" class="text-primary font-medium px-3 py-2 rounded-md bg-primary-50">Add Task</a>
+                    <a href="progress_analytics.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md hover:bg-gray-50 transition-colors">Analytics</a>
+                    <a href="data_management.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-md hover:bg-gray-50 transition-colors">Data</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-text-secondary hover:text-primary p-2" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="task_dashboard.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md">Dashboard</a>
+                <a href="add_new_task.html" class="block px-3 py-2 text-primary font-medium bg-primary-50 rounded-md">Add Task</a>
+                <a href="progress_analytics.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md">Analytics</a>
+                <a href="data_management.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md">Data</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <div class="flex items-center mb-4">
+                <a href="task_dashboard.html" class="text-text-secondary hover:text-primary mr-4 p-2 rounded-md hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-arrow-left text-lg"></i>
+                </a>
+                <div>
+                    <h2 class="text-fluid-3xl font-bold text-text-primary mb-2">Add New Task</h2>
+                    <p class="text-text-secondary">Create a detailed task with all necessary information and properties</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task Form -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+            <!-- Form Header -->
+            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <h3 class="text-lg font-semibold text-text-primary">Task Details</h3>
+                    <div class="mt-2 sm:mt-0 flex items-center space-x-3">
+                        <!-- Template Selector -->
+                        <select id="template-selector" class="input-field w-auto min-w-32 text-sm" onchange="applyTemplate()">
+                            <option value>Select Template</option>
+                            <option value="meeting">Meeting Task</option>
+                            <option value="project">Project Task</option>
+                            <option value="personal">Personal Task</option>
+                            <option value="learning">Learning Task</option>
+                        </select>
+                        <button type="button" onclick="showBulkImport()" class="text-primary hover:text-primary-700 text-sm font-medium">
+                            <i class="fas fa-upload mr-1"></i>Bulk Import
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Content -->
+            <form id="task-form" class="p-6 space-y-6" onsubmit="handleSubmit(event)">
+                <!-- Basic Information -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Task Title -->
+                    <div class="lg:col-span-2">
+                        <label for="task-title" class="block text-sm font-medium text-text-primary mb-2">
+                            Task Title <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="task-title" name="title" required class="input-field" placeholder="Enter task title..." oninput="validateField('task-title')" />
+                        <div id="title-error" class="hidden text-red-500 text-sm mt-1">
+                            <i class="fas fa-exclamation-circle mr-1"></i>Task title is required
+                        </div>
+                    </div>
+
+                    <!-- Priority Level -->
+                    <div>
+                        <label for="task-priority" class="block text-sm font-medium text-text-primary mb-2">
+                            Priority Level <span class="text-red-500">*</span>
+                        </label>
+                        <select id="task-priority" name="priority" required class="input-field" onchange="validateField('task-priority')">
+                            <option value>Select Priority</option>
+                            <option value="high">🔴 High Priority</option>
+                            <option value="medium">🟡 Medium Priority</option>
+                            <option value="low">🟢 Low Priority</option>
+                        </select>
+                        <div id="priority-error" class="hidden text-red-500 text-sm mt-1">
+                            <i class="fas fa-exclamation-circle mr-1"></i>Please select a priority level
+                        </div>
+                    </div>
+
+                    <!-- Category -->
+                    <div>
+                        <label for="task-category" class="block text-sm font-medium text-text-primary mb-2">
+                            Category <span class="text-red-500">*</span>
+                        </label>
+                        <select id="task-category" name="category" required class="input-field" onchange="validateField('task-category')">
+                            <option value>Select Category</option>
+                            <option value="work">💼 Work</option>
+                            <option value="personal">👤 Personal</option>
+                            <option value="health">🏥 Health</option>
+                            <option value="learning">📚 Learning</option>
+                            <option value="finance">💰 Finance</option>
+                            <option value="home">🏠 Home</option>
+                        </select>
+                        <div id="category-error" class="hidden text-red-500 text-sm mt-1">
+                            <i class="fas fa-exclamation-circle mr-1"></i>Please select a category
+                        </div>
+                    </div>
+
+                    <!-- Due Date -->
+                    <div>
+                        <label for="task-due-date" class="block text-sm font-medium text-text-primary mb-2">
+                            Due Date <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <input type="date" id="task-due-date" name="dueDate" required class="input-field pr-10" min="2025-10-02" onchange="validateField('task-due-date')" />
+                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                <i class="fas fa-calendar-alt text-text-tertiary"></i>
+                            </div>
+                        </div>
+                        <div id="due-date-error" class="hidden text-red-500 text-sm mt-1">
+                            <i class="fas fa-exclamation-circle mr-1"></i>Please select a due date
+                        </div>
+                    </div>
+
+                    <!-- Estimated Time -->
+                    <div>
+                        <label for="estimated-time" class="block text-sm font-medium text-text-primary mb-2">
+                            Estimated Time
+                        </label>
+                        <div class="flex space-x-2">
+                            <input type="number" id="estimated-hours" name="estimatedHours" min="0" max="23" class="input-field flex-1" placeholder="Hours" />
+                            <input type="number" id="estimated-minutes" name="estimatedMinutes" min="0" max="59" class="input-field flex-1" placeholder="Minutes" />
+                        </div>
+                        <p class="text-xs text-text-tertiary mt-1">Optional: Helps with time management</p>
+                    </div>
+                </div>
+
+                <!-- Task Description -->
+                <div>
+                    <label for="task-description" class="block text-sm font-medium text-text-primary mb-2">
+                        Description
+                    </label>
+                    <textarea id="task-description" name="description" rows="4" class="input-field resize-none" placeholder="Provide detailed description of the task..."></textarea>
+                    <div class="flex justify-between items-center mt-1">
+                        <p class="text-xs text-text-tertiary">Optional: Add context and details</p>
+                        <span id="description-count" class="text-xs text-text-tertiary">0/500</span>
+                    </div>
+                </div>
+
+                <!-- Advanced Options -->
+                <div class="border-t border-gray-200 pt-6">
+                    <button type="button" onclick="toggleAdvancedOptions()" class="flex items-center text-primary hover:text-primary-700 font-medium mb-4">
+                        <i id="advanced-icon" class="fas fa-chevron-right mr-2 transition-transform duration-200"></i>
+                        Advanced Options
+                    </button>
+                    
+                    <div id="advanced-options" class="hidden space-y-6">
+                        <!-- Tags -->
+                        <div>
+                            <label for="task-tags" class="block text-sm font-medium text-text-primary mb-2">
+                                Tags
+                            </label>
+                            <div class="flex flex-wrap gap-2 mb-2" id="selected-tags">
+                                <!-- Selected tags will appear here -->
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="task-tags" placeholder="Type and press Enter to add tags..." class="input-field" onkeypress="handleTagInput(event)" />
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-tags text-text-tertiary"></i>
+                                </div>
+                            </div>
+                            <p class="text-xs text-text-tertiary mt-1">Press Enter to add tags</p>
+                        </div>
+
+                        <!-- Reminder Settings -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="enable-reminder" class="rounded border-gray-300 text-primary focus:ring-primary mr-3" onchange="toggleReminderSettings()" />
+                                    <span class="text-sm font-medium text-text-primary">Enable Reminder</span>
+                                </label>
+                                <div id="reminder-settings" class="hidden mt-3 space-y-3">
+                                    <select id="reminder-time" class="input-field">
+                                        <option value="15">15 minutes before</option>
+                                        <option value="30">30 minutes before</option>
+                                        <option value="60">1 hour before</option>
+                                        <option value="1440">1 day before</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="recurring-task" class="rounded border-gray-300 text-primary focus:ring-primary mr-3" onchange="toggleRecurringSettings()" />
+                                    <span class="text-sm font-medium text-text-primary">Recurring Task</span>
+                                </label>
+                                <div id="recurring-settings" class="hidden mt-3 space-y-3">
+                                    <select id="recurring-frequency" class="input-field">
+                                        <option value="daily">Daily</option>
+                                        <option value="weekly">Weekly</option>
+                                        <option value="monthly">Monthly</option>
+                                        <option value="yearly">Yearly</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes -->
+                        <div>
+                            <label for="task-notes" class="block text-sm font-medium text-text-primary mb-2">
+                                Additional Notes
+                            </label>
+                            <textarea id="task-notes" name="notes" rows="3" class="input-field resize-none" placeholder="Any additional context or notes..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="border-t border-gray-200 pt-6">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center space-y-3 sm:space-y-0">
+                        <div class="flex items-center space-x-4">
+                            <label class="flex items-center">
+                                <input type="checkbox" id="save-and-continue" class="rounded border-gray-300 text-primary focus:ring-primary mr-2" />
+                                <span class="text-sm text-text-secondary">Save and add another task</span>
+                            </label>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button type="button" onclick="handleCancel()" class="px-6 py-2 border border-gray-200 text-text-secondary rounded-md hover:bg-gray-50 transition-colors">
+                                Cancel
+                            </button>
+                            <button type="button" onclick="saveDraft()" class="btn-secondary">
+                                <i class="fas fa-save mr-2"></i>Save Draft
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-plus mr-2"></i>Create Task
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Bulk Import Modal -->
+    <div id="bulk-import-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold text-text-primary">Bulk Import Tasks</h3>
+                    <button onclick="closeBulkImport()" class="text-text-tertiary hover:text-text-secondary">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Import Options -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-primary cursor-pointer transition-colors" onclick="selectImportMethod('csv')">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-file-csv text-2xl text-primary mr-3"></i>
+                                <h4 class="font-medium text-text-primary">CSV File</h4>
+                            </div>
+                            <p class="text-sm text-text-secondary">Import tasks from a CSV file</p>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-primary cursor-pointer transition-colors" onclick="selectImportMethod('text')">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-align-left text-2xl text-primary mr-3"></i>
+                                <h4 class="font-medium text-text-primary">Text List</h4>
+                            </div>
+                            <p class="text-sm text-text-secondary">Paste a list of tasks</p>
+                        </div>
+                    </div>
+
+                    <!-- CSV Import -->
+                    <div id="csv-import" class="hidden">
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                            <i class="fas fa-cloud-upload-alt text-3xl text-text-tertiary mb-3"></i>
+                            <p class="text-text-secondary mb-2">Drop your CSV file here or click to browse</p>
+                            <input type="file" id="csv-file" accept=".csv" class="hidden" onchange="handleFileUpload(event)" />
+                            <button type="button" onclick="document.getElementById('csv-file').click()" class="btn-primary">Choose File</button>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-sm text-text-secondary mb-2">CSV Format:</p>
+                            <code class="text-xs bg-gray-100 p-2 rounded block">title,description,priority,category,dueDate</code>
+                        </div>
+                    </div>
+
+                    <!-- Text Import -->
+                    <div id="text-import" class="hidden">
+                        <label for="bulk-text" class="block text-sm font-medium text-text-primary mb-2">
+                            Task List (one per line)
+                        </label>
+                        <textarea id="bulk-text" rows="8" class="input-field" placeholder="Complete project proposal&#10;Review quarterly reports&#10;Schedule team meeting&#10;Update documentation"></textarea>
+                        <p class="text-xs text-text-tertiary mt-1">Each line will become a separate task</p>
+                    </div>
+
+                    <!-- Import Actions -->
+                    <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200">
+                        <button type="button" onclick="closeBulkImport()" class="px-4 py-2 border border-gray-200 text-text-secondary rounded-md hover:bg-gray-50 transition-colors">
+                            Cancel
+                        </button>
+                        <button type="button" onclick="processBulkImport()" class="btn-primary">
+                            <i class="fas fa-upload mr-2"></i>Import Tasks
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full">
+            <div class="p-6 text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
+                    <i class="fas fa-check text-green-600 text-xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-text-primary mb-2">Task Created Successfully!</h3>
+                <p class="text-text-secondary mb-6">Your task has been added to your dashboard.</p>
+                <div class="flex space-x-3">
+                    <button onclick="closeSuccessModal()" class="flex-1 btn-secondary">
+                        Add Another Task
+                    </button>
+                    <button onclick="goToDashboard()" class="flex-1 btn-primary">
+                        View Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedTags = [];
+        let advancedOptionsVisible = false;
+
+        // Initialize form
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('task-due-date').min = today;
+            
+            // Setup description counter
+            const descriptionField = document.getElementById('task-description');
+            const descriptionCounter = document.getElementById('description-count');
+            
+            descriptionField.addEventListener('input', function() {
+                const length = this.value.length;
+                descriptionCounter.textContent = `${length}/500`;
+                if (length > 500) {
+                    this.value = this.value.substring(0, 500);
+                    descriptionCounter.textContent = '500/500';
+                }
+            });
+
+            // Check for edit mode
+            const urlParams = new URLSearchParams(window.location.search);
+            const editId = urlParams.get('edit');
+            if (editId) {
+                loadTaskForEdit(editId);
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Form validation
+        function validateField(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId.replace('task-', '') + '-error');
+            
+            if (field.hasAttribute('required') && !field.value.trim()) {
+                field.classList.add('border-red-500', 'focus:border-red-500', 'focus:ring-red-500');
+                errorElement.classList.remove('hidden');
+                return false;
+            } else {
+                field.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-500');
+                errorElement.classList.add('hidden');
+                return true;
+            }
+        }
+
+        // Validate entire form
+        function validateForm() {
+            const requiredFields = ['task-title', 'task-priority', 'task-category', 'task-due-date'];
+            let isValid = true;
+            
+            requiredFields.forEach(fieldId => {
+                if (!validateField(fieldId)) {
+                    isValid = false;
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Handle form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            if (!validateForm()) {
+                // Scroll to first error
+                const firstError = document.querySelector('.border-red-500');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            const formData = new FormData(event.target);
+            const taskData = {
+                id: Date.now(),
+                title: formData.get('title'),
+                description: formData.get('description') || '',
+                priority: formData.get('priority'),
+                category: formData.get('category'),
+                dueDate: formData.get('dueDate'),
+                estimatedTime: {
+                    hours: parseInt(formData.get('estimatedHours')) || 0,
+                    minutes: parseInt(formData.get('estimatedMinutes')) || 0
+                },
+                tags: selectedTags,
+                notes: formData.get('notes') || '',
+                reminder: document.getElementById('enable-reminder').checked ? {
+                    enabled: true,
+                    time: parseInt(document.getElementById('reminder-time').value)
+                } : null,
+                recurring: document.getElementById('recurring-task').checked ? {
+                    enabled: true,
+                    frequency: document.getElementById('recurring-frequency').value
+                } : null,
+                completed: false,
+                createdDate: new Date().toISOString().split('T')[0]
+            };
+
+            // Save to localStorage (simulate API call)
+            saveTask(taskData);
+            
+            // Show success modal
+            document.getElementById('success-modal').classList.remove('hidden');
+        }
+
+        // Save task to localStorage
+        function saveTask(taskData) {
+            let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+            tasks.push(taskData);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        // Save draft
+        function saveDraft() {
+            const formData = new FormData(document.getElementById('task-form'));
+            const draftData = {
+                title: formData.get('title'),
+                description: formData.get('description'),
+                priority: formData.get('priority'),
+                category: formData.get('category'),
+                dueDate: formData.get('dueDate'),
+                tags: selectedTags,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('taskDraft', JSON.stringify(draftData));
+            
+            // Show feedback
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check mr-2"></i>Draft Saved';
+            button.classList.add('bg-green-600', 'hover:bg-green-700');
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('bg-green-600', 'hover:bg-green-700');
+            }, 2000);
+        }
+
+        // Handle cancel
+        function handleCancel() {
+            const form = document.getElementById('task-form');
+            const hasData = form.querySelector('input[value], textarea[value], select[value]');
+            
+            if (hasData) {
+                if (confirm('You have unsaved changes. Are you sure you want to cancel?')) {
+                    window.location.href = 'task_dashboard.html';
+                }
+            } else {
+                window.location.href = 'task_dashboard.html';
+            }
+        }
+
+        // Toggle advanced options
+        function toggleAdvancedOptions() {
+            const options = document.getElementById('advanced-options');
+            const icon = document.getElementById('advanced-icon');
+            
+            advancedOptionsVisible = !advancedOptionsVisible;
+            
+            if (advancedOptionsVisible) {
+                options.classList.remove('hidden');
+                icon.classList.add('rotate-90');
+            } else {
+                options.classList.add('hidden');
+                icon.classList.remove('rotate-90');
+            }
+        }
+
+        // Handle tag input
+        function handleTagInput(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const input = event.target;
+                const tag = input.value.trim();
+                
+                if (tag && !selectedTags.includes(tag)) {
+                    selectedTags.push(tag);
+                    updateTagsDisplay();
+                    input.value = '';
+                }
+            }
+        }
+
+        // Update tags display
+        function updateTagsDisplay() {
+            const container = document.getElementById('selected-tags');
+            container.innerHTML = selectedTags.map(tag => `
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800">
+                    ${tag}
+                    <button type="button" onclick="removeTag('${tag}')" class="ml-1 text-primary-600 hover:text-primary-800">
+                        <i class="fas fa-times text-xs"></i>
+                    </button>
+                </span>
+            `).join('');
+        }
+
+        // Remove tag
+        function removeTag(tag) {
+            selectedTags = selectedTags.filter(t => t !== tag);
+            updateTagsDisplay();
+        }
+
+        // Toggle reminder settings
+        function toggleReminderSettings() {
+            const checkbox = document.getElementById('enable-reminder');
+            const settings = document.getElementById('reminder-settings');
+            
+            if (checkbox.checked) {
+                settings.classList.remove('hidden');
+            } else {
+                settings.classList.add('hidden');
+            }
+        }
+
+        // Toggle recurring settings
+        function toggleRecurringSettings() {
+            const checkbox = document.getElementById('recurring-task');
+            const settings = document.getElementById('recurring-settings');
+            
+            if (checkbox.checked) {
+                settings.classList.remove('hidden');
+            } else {
+                settings.classList.add('hidden');
+            }
+        }
+
+        // Apply template
+        function applyTemplate() {
+            const template = document.getElementById('template-selector').value;
+            if (!template) return;
+
+            const templates = {
+                meeting: {
+                    title: 'Team Meeting',
+                    description: 'Attend scheduled team meeting',
+                    priority: 'medium',
+                    category: 'work',
+                    estimatedHours: 1,
+                    estimatedMinutes: 0
+                },
+                project: {
+                    title: 'Project Task',
+                    description: 'Work on project deliverable',
+                    priority: 'high',
+                    category: 'work',
+                    estimatedHours: 2,
+                    estimatedMinutes: 30
+                },
+                personal: {
+                    title: 'Personal Task',
+                    description: 'Personal activity or errand',
+                    priority: 'low',
+                    category: 'personal',
+                    estimatedHours: 0,
+                    estimatedMinutes: 30
+                },
+                learning: {
+                    title: 'Learning Activity',
+                    description: 'Study or learn new skill',
+                    priority: 'medium',
+                    category: 'learning',
+                    estimatedHours: 1,
+                    estimatedMinutes: 0
+                }
+            };
+
+            const templateData = templates[template];
+            if (templateData) {
+                document.getElementById('task-title').value = templateData.title;
+                document.getElementById('task-description').value = templateData.description;
+                document.getElementById('task-priority').value = templateData.priority;
+                document.getElementById('task-category').value = templateData.category;
+                document.getElementById('estimated-hours').value = templateData.estimatedHours;
+                document.getElementById('estimated-minutes').value = templateData.estimatedMinutes;
+            }
+        }
+
+        // Bulk import functions
+        function showBulkImport() {
+            document.getElementById('bulk-import-modal').classList.remove('hidden');
+        }
+
+        function closeBulkImport() {
+            document.getElementById('bulk-import-modal').classList.add('hidden');
+            document.getElementById('csv-import').classList.add('hidden');
+            document.getElementById('text-import').classList.add('hidden');
+        }
+
+        function selectImportMethod(method) {
+            document.getElementById('csv-import').classList.add('hidden');
+            document.getElementById('text-import').classList.add('hidden');
+            document.getElementById(method + '-import').classList.remove('hidden');
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file && file.type === 'text/csv') {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const csv = e.target.result;
+                    // Process CSV data here
+                    console.log('CSV data:', csv);
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        function processBulkImport() {
+            // Process bulk import based on selected method
+            const textImport = document.getElementById('bulk-text').value;
+            if (textImport.trim()) {
+                const tasks = textImport.split('\n').filter(line => line.trim());
+                console.log('Importing tasks:', tasks);
+                // Process tasks here
+            }
+            closeBulkImport();
+        }
+
+        // Success modal functions
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+            
+            // Check if save and continue is checked
+            if (document.getElementById('save-and-continue').checked) {
+                // Reset form for new task
+                document.getElementById('task-form').reset();
+                selectedTags = [];
+                updateTagsDisplay();
+                document.getElementById('task-title').focus();
+            } else {
+                window.location.href = 'task_dashboard.html';
+            }
+        }
+
+        function goToDashboard() {
+            window.location.href = 'task_dashboard.html';
+        }
+
+        // Load task for editing
+        function loadTaskForEdit(taskId) {
+            // This would typically load from API/localStorage
+            // For demo purposes, we'll just update the page title
+            document.querySelector('h2').textContent = 'Edit Task';
+            document.querySelector('button[type="submit"]').innerHTML = '<i class="fas fa-save mr-2"></i>Update Task';
+        }
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
